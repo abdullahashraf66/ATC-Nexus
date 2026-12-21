@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #101715;
+    color: #F0F0EC;
+    font-family: 'Inter', system-ui, sans-serif;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 58% 45% at 14% 12%, rgba(230, 170, 80, 0.16), transparent 65%),
+      radial-gradient(ellipse 52% 48% at 88% 16%, rgba(230, 170, 80, 0.11), transparent 60%),
+      radial-gradient(ellipse 68% 58% at 50% 54%, rgba(24, 62, 57, 0.46), transparent 72%),
+      radial-gradient(ellipse 52% 44% at 86% 90%, rgba(54, 183, 173, 0.14), transparent 66%),
+      radial-gradient(circle 380px at 22% 82%, rgba(66, 199, 131, 0.09), transparent 70%);
+    transform: translateZ(0);
+  }
+}
+
+/* Optimized layered glassmorphism surfaces (GPU-friendly blur radii, no redundant nested backdrop blurs) */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(23, 33, 31, 0.72) 100%);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(16, 23, 21, 0.56) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-modal {
+  background: linear-gradient(160deg, rgba(28, 41, 38, 0.92) 0%, rgba(16, 23, 21, 0.96) 100%);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.nav-active-pill {
+  background: linear-gradient(90deg, rgba(230, 170, 80, 0.28) 0%, rgba(230, 170, 80, 0.1) 100%);
+  border: 1px solid rgba(230, 170, 80, 0.32);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Opaque dark radar surface (avoids expensive backdrop-filter re-blurs over live SVG) */
+.radar-surface {
+  background: radial-gradient(circle at 50% 50%, #142C29 0%, #0D1E1C 65%, #091312 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  contain: layout style paint;
+}
+
+/* Smooth collapsible sidebar & shared sliding navigation indicator */
+.sidebar-shell {
+  transition:
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+  will-change: width;
+}
+
+.sidebar-label {
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-sliding-indicator {
+  top: 0;
+  will-change: transform, height;
+}
+
+.nav-sliding-indicator-animated {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.nav-item-btn,
+.nav-item-icon {
+  transition:
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
+}
+
+.notif-popover {
+  transform-origin: top right;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 260ms;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-shell,
+  .sidebar-label,
+  .nav-sliding-indicator-animated,
+  .nav-item-btn,
+  .nav-item-icon,
+  .notif-popover,
+  .glass-panel,
+  .glass-card {
+    transition-duration: 0.01ms !important;
+  }
+
+  .radar-sweep {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(16, 23, 21, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(166, 176, 171, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(166, 176, 171, 0.45);
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep {
+  transform-origin: center;
+  animation: radarSweep 9s linear infinite;
+  will-change: transform;
+}
